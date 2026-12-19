@@ -1,4 +1,4 @@
-import type { AppLoadContext, EntryContext } from 'react-router';
+import type { RouterContextProvider, EntryContext } from 'react-router';
 import type { ComponentProps } from 'react';
 import { ServerRouter } from 'react-router';
 import { renderToString } from 'react-dom/server';
@@ -11,7 +11,7 @@ export default function handleRequest(
   responseStatusCode: number,
   responseHeaders: Headers,
   routerContext: EntryContext,
-  _loadContext: AppLoadContext,
+  _loadContext: RouterContextProvider,
 ) {
   const helmetContext: HelmetContext = {};
   const html = renderToString(
