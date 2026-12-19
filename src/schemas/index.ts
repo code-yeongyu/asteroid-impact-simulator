@@ -1,4 +1,10 @@
-export { historicalEventSchema, impactInputSchema, locationSchema, savedScenarioSchema, scenarioSchema } from './asteroid';
+export {
+  historicalEventSchema,
+  impactInputSchema,
+  locationSchema,
+  savedScenarioSchema,
+  scenarioSchema,
+} from './asteroid';
 export type {
   ImpactInputForm,
   ParsedHistoricalEvent,

@@ -16,17 +16,14 @@ test.describe('Offline route', () => {
 });
 
 test.describe('Offline cache (service worker)', () => {
-  test.fixme(
-    'cached page renders when network is offline',
-    async ({ page, context }) => {
-      await page.goto('/en');
-      await page.waitForLoadState('networkidle');
+  test.fixme('cached page renders when network is offline', async ({ page, context }) => {
+    await page.goto('/en');
+    await page.waitForLoadState('networkidle');
 
-      await context.setOffline(true);
-      await page.reload({ waitUntil: 'load' });
-      await expect(page.locator('h1')).toBeVisible();
+    await context.setOffline(true);
+    await page.reload({ waitUntil: 'load' });
+    await expect(page.locator('h1')).toBeVisible();
 
-      await context.setOffline(false);
-    },
-  );
+    await context.setOffline(false);
+  });
 });

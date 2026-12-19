@@ -91,7 +91,10 @@ describe('domain schemas', () => {
     ] satisfies ReadonlyArray<{ name: string; input: unknown }>;
 
     // when
-    const results = invalidCases.map(({ name, input }) => ({ name, result: impactInputSchema.safeParse(input) }));
+    const results = invalidCases.map(({ name, input }) => ({
+      name,
+      result: impactInputSchema.safeParse(input),
+    }));
 
     // then
     expect(results).toHaveLength(11);
@@ -121,7 +124,7 @@ describe('domain schemas', () => {
         'validation.impact.diameter.min',
         'validation.impact.velocity.min',
         'validation.location.lat.max',
-      ])
+      ]),
     );
   });
 
@@ -136,7 +139,10 @@ describe('domain schemas', () => {
     ] satisfies ReadonlyArray<{ name: string; input: unknown }>;
 
     // when
-    const results = invalidCases.map(({ name, input }) => ({ name, result: locationSchema.safeParse(input) }));
+    const results = invalidCases.map(({ name, input }) => ({
+      name,
+      result: locationSchema.safeParse(input),
+    }));
 
     // then
     for (const { name, result } of results) {
@@ -230,7 +236,7 @@ describe('domain schemas', () => {
         'validation.scenario.name.min',
         'validation.scenario.createdAt.required',
         'validation.scenario.updatedAt.required',
-      ])
+      ]),
     );
   });
 

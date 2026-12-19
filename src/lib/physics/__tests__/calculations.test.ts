@@ -164,16 +164,36 @@ describe('physics calculations', () => {
     };
 
     // when / then
-    expect(() => validateImpactInput({ ...validInput, diameter_m: Number.NaN })).toThrow(/diameter_m must be finite/);
-    expect(() => validateImpactInput({ ...validInput, diameter_m: 10_001 })).toThrow(/diameter_m must be <= 10000/);
-    expect(() => validateImpactInput({ ...validInput, velocity_kms: 11 })).toThrow(/velocity_kms must be between/);
-    expect(() => validateImpactInput({ ...validInput, velocity_kms: 73 })).toThrow(/velocity_kms must be between/);
-    expect(() => validateImpactInput({ ...validInput, angle_deg: 0 })).toThrow(/angle_deg must be between/);
-    expect(() => validateImpactInput({ ...validInput, angle_deg: 90 })).toThrow(/angle_deg must be between/);
-    expect(() => validateImpactInput({ ...validInput, density_kgm3: 999 })).toThrow(/density_kgm3 must be between/);
-    expect(() => validateImpactInput({ ...validInput, density_kgm3: 8001 })).toThrow(/density_kgm3 must be between/);
-    expect(() => validateImpactInput({ ...validInput, target_density_kgm3: 999 })).toThrow(/target_density_kgm3 must be between/);
-    expect(() => validateImpactInput({ ...validInput, target_density_kgm3: 8001 })).toThrow(/target_density_kgm3 must be between/);
+    expect(() => validateImpactInput({ ...validInput, diameter_m: Number.NaN })).toThrow(
+      /diameter_m must be finite/,
+    );
+    expect(() => validateImpactInput({ ...validInput, diameter_m: 10_001 })).toThrow(
+      /diameter_m must be <= 10000/,
+    );
+    expect(() => validateImpactInput({ ...validInput, velocity_kms: 11 })).toThrow(
+      /velocity_kms must be between/,
+    );
+    expect(() => validateImpactInput({ ...validInput, velocity_kms: 73 })).toThrow(
+      /velocity_kms must be between/,
+    );
+    expect(() => validateImpactInput({ ...validInput, angle_deg: 0 })).toThrow(
+      /angle_deg must be between/,
+    );
+    expect(() => validateImpactInput({ ...validInput, angle_deg: 90 })).toThrow(
+      /angle_deg must be between/,
+    );
+    expect(() => validateImpactInput({ ...validInput, density_kgm3: 999 })).toThrow(
+      /density_kgm3 must be between/,
+    );
+    expect(() => validateImpactInput({ ...validInput, density_kgm3: 8001 })).toThrow(
+      /density_kgm3 must be between/,
+    );
+    expect(() => validateImpactInput({ ...validInput, target_density_kgm3: 999 })).toThrow(
+      /target_density_kgm3 must be between/,
+    );
+    expect(() => validateImpactInput({ ...validInput, target_density_kgm3: 8001 })).toThrow(
+      /target_density_kgm3 must be between/,
+    );
   });
 
   it('rejects non-positive standalone energy conversions', () => {
@@ -244,7 +264,10 @@ describe('physics calculations', () => {
     const seismic = calculateSeismic(energyMegatons);
 
     // then
-    expect(seismic.magnitude_mw).toBeCloseTo(0.67 * Math.log10(energyMegatons * 4.184e15) - 5.87, 12);
+    expect(seismic.magnitude_mw).toBeCloseTo(
+      0.67 * Math.log10(energyMegatons * 4.184e15) - 5.87,
+      12,
+    );
     expect(seismic.felt_km).toBeGreaterThan(0);
   });
 
@@ -280,7 +303,14 @@ describe('physics calculations', () => {
     const tiers = yieldsMegatons.map((yieldMegatons) => classifyCivilizationRisk(yieldMegatons));
 
     // then
-    expect(tiers).toEqual(['negligible', 'local', 'regional', 'continental', 'global', 'extinction']);
+    expect(tiers).toEqual([
+      'negligible',
+      'local',
+      'regional',
+      'continental',
+      'global',
+      'extinction',
+    ]);
   });
 
   it('rejects invalid inputs before producing non-physical results', () => {

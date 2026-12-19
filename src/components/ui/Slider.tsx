@@ -45,9 +45,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             'bg-[var(--ink-faint)] rounded-[var(--radius-pill)]',
           )}
         >
-          <BaseSlider.Indicator
-            className="absolute h-full bg-[var(--accent-cyan)] rounded-[var(--radius-pill)]"
-          />
+          <BaseSlider.Indicator className="absolute h-full bg-[var(--accent-cyan)] rounded-[var(--radius-pill)]" />
           <BaseSlider.Thumb
             className={cn(
               'absolute top-1/2 -translate-y-1/2 size-4',

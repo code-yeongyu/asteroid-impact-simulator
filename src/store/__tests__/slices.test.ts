@@ -1,8 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { SavedScenario } from '../../types';
-import { degrees, kilogramsPerCubicMeter, latitude, longitude, meters, metersPerSecond } from '../../types';
+import {
+  degrees,
+  kilogramsPerCubicMeter,
+  latitude,
+  longitude,
+  meters,
+  metersPerSecond,
+} from '../../types';
 import { DEFAULT_IMPACT_PARAMS } from '../paramsSlice';
-import { clearImpactStoreStorageForTests, resetImpactStoreForTests, useImpactStore } from '../impactStore';
+import {
+  clearImpactStoreStorageForTests,
+  resetImpactStoreForTests,
+  useImpactStore,
+} from '../impactStore';
 
 function createScenario(index: number): SavedScenario {
   return {

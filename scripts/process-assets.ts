@@ -54,7 +54,9 @@ async function processAsset(asset, cacheManifest) {
   // in memory once and fork it for each output scale → avoids redundant work.
   let basePipeline = sharp(inputPath);
   if (asset.chromaKey && cacheEntry.source === 'imagegen') {
-    log(`${slug}: applying chroma-key (rgb=${asset.chromaKey.rgb.join(',')}, tol=${asset.chromaKey.tolerance})`);
+    log(
+      `${slug}: applying chroma-key (rgb=${asset.chromaKey.rgb.join(',')}, tol=${asset.chromaKey.tolerance})`,
+    );
     basePipeline = await stripChromaKey(basePipeline, asset.chromaKey);
   } else if (asset.chromaKey) {
     log(`${slug}: chroma-key skipped (source=${cacheEntry.source}, alpha already correct)`);

@@ -23,7 +23,9 @@ test.describe('PWA manifest', () => {
 
   test('manifest declares at least one 192px and one 512px PNG icon', async ({ request }) => {
     const res = await request.get('/manifest.webmanifest');
-    const json = (await res.json()) as { icons: Array<{ src: string; sizes: string; type: string }> };
+    const json = (await res.json()) as {
+      icons: Array<{ src: string; sizes: string; type: string }>;
+    };
     const has192 = json.icons.some((i) => i.sizes === '192x192' && i.type === 'image/png');
     const has512 = json.icons.some((i) => i.sizes === '512x512' && i.type === 'image/png');
     expect(has192, 'manifest needs a 192x192 PNG icon').toBe(true);
@@ -53,25 +55,22 @@ test.describe('PWA HTML hints', () => {
 });
 
 test.describe('PWA install prompt', () => {
-  test.fixme(
-    'beforeinstallprompt fires when criteria are met',
-    async ({ page }) => {
-      const installEvents: string[] = [];
-      await page.addInitScript(() => {
-        window.addEventListener('beforeinstallprompt', () => {
-          (window as unknown as { __installEvents: string[] }).__installEvents = [
-            ...((window as unknown as { __installEvents?: string[] }).__installEvents ?? []),
-            'beforeinstallprompt',
-          ];
-        });
+  test.fixme('beforeinstallprompt fires when criteria are met', async ({ page }) => {
+    const installEvents: string[] = [];
+    await page.addInitScript(() => {
+      window.addEventListener('beforeinstallprompt', () => {
+        (window as unknown as { __installEvents: string[] }).__installEvents = [
+          ...((window as unknown as { __installEvents?: string[] }).__installEvents ?? []),
+          'beforeinstallprompt',
+        ];
       });
-      await page.goto('/en');
-      await page.waitForLoadState('networkidle');
-      const fired = await page.evaluate(
-        () => (window as unknown as { __installEvents?: string[] }).__installEvents ?? [],
-      );
-      installEvents.push(...fired);
-      expect(installEvents).toContain('beforeinstallprompt');
-    },
-  );
+    });
+    await page.goto('/en');
+    await page.waitForLoadState('networkidle');
+    const fired = await page.evaluate(
+      () => (window as unknown as { __installEvents?: string[] }).__installEvents ?? [],
+    );
+    installEvents.push(...fired);
+    expect(installEvents).toContain('beforeinstallprompt');
+  });
 });

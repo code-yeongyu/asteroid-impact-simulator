@@ -17,14 +17,14 @@ describe('Asset Quality', () => {
         if (fs.existsSync(filePath)) {
           expect(fs.existsSync(filePath), `Missing ${filePath}`).toBe(true);
         }
-        
+
         // Check 2x for specific assets
         if (['asteroid-iron', 'asteroid-rocky'].includes(asset)) {
-           filePath = path.join(ASSETS_DIR, `${asset}@2x.${format}`);
-           // PNG is only generated for 1x
-           if (format !== 'png' && fs.existsSync(filePath)) {
-             expect(fs.existsSync(filePath), `Missing ${filePath}`).toBe(true);
-           }
+          filePath = path.join(ASSETS_DIR, `${asset}@2x.${format}`);
+          // PNG is only generated for 1x
+          if (format !== 'png' && fs.existsSync(filePath)) {
+            expect(fs.existsSync(filePath), `Missing ${filePath}`).toBe(true);
+          }
         }
       }
     }

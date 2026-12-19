@@ -3,7 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as physics from '../../lib/physics';
 import { meters } from '../../types';
 import { useImpactResult } from '../hooks';
-import { clearImpactStoreStorageForTests, resetImpactStoreForTests, useImpactStore } from '../impactStore';
+import {
+  clearImpactStoreStorageForTests,
+  resetImpactStoreForTests,
+  useImpactStore,
+} from '../impactStore';
 
 describe('impact store computed state', () => {
   beforeEach(() => {

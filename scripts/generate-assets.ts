@@ -55,16 +55,18 @@ const warn = (...args) => console.warn('[generate-assets]', ...args);
 
 function hashSpec(asset) {
   const h = createHash('sha256');
-  h.update(JSON.stringify({
-    slug: asset.slug,
-    model: asset.model,
-    size: asset.size,
-    prompt: asset.prompt,
-    negative: asset.negative_prompt ?? '',
-    alpha: asset.alphaChannel,
-    chroma: asset.chromaKey,
-    pipelineVersion: 1,
-  }));
+  h.update(
+    JSON.stringify({
+      slug: asset.slug,
+      model: asset.model,
+      size: asset.size,
+      prompt: asset.prompt,
+      negative: asset.negative_prompt ?? '',
+      alpha: asset.alphaChannel,
+      chroma: asset.chromaKey,
+      pipelineVersion: 1,
+    }),
+  );
   return h.digest('hex').slice(0, 16);
 }
 
@@ -98,12 +100,7 @@ function hasImagegenCredentials(model) {
  */
 function runImagegen(asset, outputPath) {
   return new Promise((resolveJob) => {
-    const args = [
-      '--',
-      '--model', asset.model,
-      '--prompt', asset.prompt,
-      '--filename', outputPath,
-    ];
+    const args = ['--', '--model', asset.model, '--prompt', asset.prompt, '--filename', outputPath];
     if (asset.size && !asset.model.startsWith('nano-banana')) {
       args.push('--size', asset.size);
     }
@@ -147,7 +144,9 @@ function runImagegen(asset, outputPath) {
           let logTail = '';
           try {
             logTail = (await readFile(logPath, 'utf8')).split('\n').slice(-10).join('\n');
-          } catch { /* ignore */ }
+          } catch {
+            /* ignore */
+          }
           warn(`✗ ${asset.slug}: imagegen failed\n${logTail}`);
           resolveJob(false);
         } else if (Date.now() - start > TIMEOUT_MS) {
@@ -182,11 +181,7 @@ async function generateOne(asset, cacheManifest) {
   const sourceTagPath = join(CACHE_DIR, `${slug}.source`);
   const specHash = hashSpec(asset);
   const cached = cacheManifest[slug];
-  const upToDate =
-    cached &&
-    cached.specHash === specHash &&
-    existsSync(outputPath) &&
-    !FORCE_REGEN;
+  const upToDate = cached && cached.specHash === specHash && existsSync(outputPath) && !FORCE_REGEN;
 
   if (upToDate) {
     log(`↻ ${slug}: cache hit (specHash=${specHash}, source=${cached.source}) — skipping`);
@@ -225,9 +220,7 @@ async function main() {
   // Run jobs concurrently for imagegen (the bg_run.sh is already async and
   // polling per asset is independent). For placeholders, sharp's async raw
   // pipeline is also independent — batch them all.
-  const settled = await Promise.all(
-    manifest.assets.map((a) => generateOne(a, cacheManifest)),
-  );
+  const settled = await Promise.all(manifest.assets.map((a) => generateOne(a, cacheManifest)));
   results.push(...settled);
   await writeCacheManifest(cacheManifest);
 

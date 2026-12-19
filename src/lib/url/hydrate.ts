@@ -1,7 +1,10 @@
 import type { AsteroidParams } from '../../types';
 import { decodeShareUrl, replaceCurrentShareUrl } from './share';
 
-export function decodeHydratedParams(search: string | URLSearchParams, fallbackParams: AsteroidParams): AsteroidParams | null {
+export function decodeHydratedParams(
+  search: string | URLSearchParams,
+  fallbackParams: AsteroidParams,
+): AsteroidParams | null {
   return decodeShareUrl(search, fallbackParams);
 }
 

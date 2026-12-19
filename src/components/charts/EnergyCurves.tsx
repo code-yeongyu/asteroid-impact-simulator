@@ -8,7 +8,11 @@ interface EnergyCurvesProps {
   currentEnergy: number;
 }
 
-export default function EnergyCurves({ currentDiameter, currentVelocity, currentEnergy }: EnergyCurvesProps) {
+export default function EnergyCurves({
+  currentDiameter,
+  currentVelocity,
+  currentEnergy,
+}: EnergyCurvesProps) {
   return (
     <div className="flex flex-col md:flex-row gap-4 w-full h-[300px] md:h-[400px]">
       <div className="flex-1 h-full min-h-[200px]">

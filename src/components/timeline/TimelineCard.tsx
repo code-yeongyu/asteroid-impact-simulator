@@ -27,7 +27,7 @@ export function TimelineCard({
       className={cn(
         'flex flex-col gap-2 p-4 bg-[var(--bg-elevated)] border border-[var(--ink-faint)] rounded-[var(--radius-sm)] shadow-[var(--shadow-deep)]',
         'animate-in fade-in slide-in-from-bottom-4 duration-500 ease-[var(--ease-quintic-out)] fill-mode-both',
-        className
+        className,
       )}
       style={{ animationDelay: `${delayMs}ms` }}
       role="article"
@@ -37,9 +37,14 @@ export function TimelineCard({
         <span className="font-mono text-[var(--fs-xs)] text-[var(--accent-cyan)] uppercase tracking-wider">
           {t(timeKey, { count: timeValue })}
         </span>
-        {icon !== undefined && icon !== null && <div className="text-[var(--ink-muted)]">{icon}</div>}
+        {icon !== undefined && icon !== null && (
+          <div className="text-[var(--ink-muted)]">{icon}</div>
+        )}
       </div>
-      <h3 id={`timeline-title-${timeKey}`} className="font-display text-[var(--fs-sm)] text-[var(--ink-primary)]">
+      <h3
+        id={`timeline-title-${timeKey}`}
+        className="font-display text-[var(--fs-sm)] text-[var(--ink-primary)]"
+      >
         {t(titleKey)}
       </h3>
       <p className="text-[var(--fs-xs)] text-[var(--ink-muted)] leading-relaxed">

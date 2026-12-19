@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
-
 import { useTranslation } from 'react-i18next';
 import type { ImpactResult } from '../../lib/physics/types';
 
@@ -97,14 +96,26 @@ export default function DamageBreakdown({ result }: DamageBreakdownProps) {
     return new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(val) + ' km';
   };
 
-  const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: { payload: ChartData }[] }) => {
+  const CustomTooltip = ({
+    active,
+    payload,
+  }: {
+    active?: boolean;
+    payload?: { payload: ChartData }[];
+  }) => {
     if (active === true && payload !== undefined && payload !== null && payload.length > 0) {
       const data = payload[0]?.payload;
       return (
         <div className="bg-[var(--bg-elevated)] border border-[var(--ink-faint)] p-3 rounded-[var(--radius-sm)] shadow-[var(--shadow-deep)] max-w-[250px]">
-          <p className="font-display text-[var(--fs-sm)] text-[var(--ink-primary)] mb-1">{t(data.nameKey)}</p>
-          <p className="text-[var(--fs-xs)] text-[var(--ink-muted)] mb-2">{t(data.descriptionKey)}</p>
-          <p className="font-mono text-[var(--fs-sm)] text-[var(--accent-cyan)]">{formatRadius(data.radius)}</p>
+          <p className="font-display text-[var(--fs-sm)] text-[var(--ink-primary)] mb-1">
+            {t(data.nameKey)}
+          </p>
+          <p className="text-[var(--fs-xs)] text-[var(--ink-muted)] mb-2">
+            {t(data.descriptionKey)}
+          </p>
+          <p className="font-mono text-[var(--fs-sm)] text-[var(--accent-cyan)]">
+            {formatRadius(data.radius)}
+          </p>
         </div>
       );
     }
@@ -113,23 +124,27 @@ export default function DamageBreakdown({ result }: DamageBreakdownProps) {
 
   return (
     <div className="w-full h-[400px] relative" role="img" aria-label={t('charts.damage.ariaLabel')}>
-      <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 400 }}>
+      <ResponsiveContainer
+        width="100%"
+        height="100%"
+        initialDimension={{ width: 600, height: 400 }}
+      >
         <BarChart
           data={data}
           layout="vertical"
           margin={{ top: 20, right: 30, left: 100, bottom: 20 }}
         >
-          <XAxis 
-            type="number" 
-            stroke="var(--ink-muted)" 
+          <XAxis
+            type="number"
+            stroke="var(--ink-muted)"
             tickFormatter={formatRadius}
             tick={{ fill: 'var(--ink-muted)', fontSize: 12, fontFamily: 'var(--font-mono)' }}
             axisLine={{ stroke: 'var(--ink-faint)' }}
             tickLine={{ stroke: 'var(--ink-faint)' }}
           />
-          <YAxis 
-            dataKey="nameKey" 
-            type="category" 
+          <YAxis
+            dataKey="nameKey"
+            type="category"
             stroke="var(--ink-muted)"
             tickFormatter={(val) => t(val as string)}
             tick={{ fill: 'var(--ink-muted)', fontSize: 12 }}
@@ -145,7 +160,7 @@ export default function DamageBreakdown({ result }: DamageBreakdownProps) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-      
+
       <table className="sr-only">
         <caption>{t('charts.damage.tableCaption')}</caption>
         <thead>

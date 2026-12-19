@@ -6,7 +6,12 @@ import type { StateStorage } from 'zustand/middleware';
 import type { AppStoreBase, ComputedSimSlice, PersistedImpactState } from '../lib/store/types';
 import { replaceUrlFromParams } from '../lib/url';
 import type { AsteroidParams } from '../types';
-import { computeDomainImpactResult, computeKineticEnergy, computeMass, DEFAULT_IMPACT_PARAMS } from './paramsSlice';
+import {
+  computeDomainImpactResult,
+  computeKineticEnergy,
+  computeMass,
+  DEFAULT_IMPACT_PARAMS,
+} from './paramsSlice';
 import { cancelPendingImpactResult } from './paramsSlice';
 import { createParamsSlice } from './paramsSlice';
 import { createScenariosSlice, HISTORICAL_EVENTS } from './scenariosSlice';

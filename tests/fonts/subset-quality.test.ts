@@ -44,7 +44,7 @@ describe('font subsetting', () => {
     const css = await readFile(CSS_PATH, 'utf-8');
     expect(css).toContain('@font-face');
     expect(css).toContain('unicode-range');
-    expect(css).toContain("font-display: swap");
+    expect(css).toContain('font-display: swap');
   });
 
   it('fonts.css references existing font files', async () => {

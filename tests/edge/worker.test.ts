@@ -65,7 +65,10 @@ describe('Cloudflare Worker edge handler', () => {
     const env = createEnv(css);
 
     // when
-    const response = await worker.fetch(new Request('https://asteroid.example/assets/index.css'), env);
+    const response = await worker.fetch(
+      new Request('https://asteroid.example/assets/index.css'),
+      env,
+    );
 
     // then
     expect(response.headers.get('Content-Type')).toBe('text/css; charset=iso-8859-1');

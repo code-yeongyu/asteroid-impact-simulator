@@ -12,25 +12,25 @@ export function SaveScenarioDialog() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [error, setError] = useState('');
-  
+
   const params = useImpactStore((state) => state.params);
   const scenarios = useImpactStore((state) => state.scenarios);
   const saveScenario = useImpactStore((state) => state.saveScenario);
 
   const handleSave = () => {
     const trimmedName = name.trim();
-    
+
     if (!trimmedName) {
       setError(t('validation.scenario.name.min'));
       return;
     }
-    
+
     if (trimmedName.length > 60) {
       setError(t('validation.scenario.name.max'));
       return;
     }
-    
-    if (scenarios.some(s => s.name === trimmedName)) {
+
+    if (scenarios.some((s) => s.name === trimmedName)) {
       setError(t('validation.scenario.name.duplicate', 'A scenario with this name already exists'));
       return;
     }
@@ -44,7 +44,7 @@ export function SaveScenarioDialog() {
       createdAt: now,
       updatedAt: now,
     });
-    
+
     setOpen(false);
     setName('');
     setError('');
@@ -52,12 +52,19 @@ export function SaveScenarioDialog() {
 
   return (
     <BaseDialog.Root open={open} onOpenChange={setOpen}>
-      <BaseDialog.Trigger render={
-        <Button variant={"outline" as ButtonVariant} size="sm" className="gap-2" data-testid="save-scenario">
-          <FloppyDisk size={16} />
-          {t('scenarios.save.button', 'Save')}
-        </Button>
-      } />
+      <BaseDialog.Trigger
+        render={
+          <Button
+            variant={'outline' as ButtonVariant}
+            size="sm"
+            className="gap-2"
+            data-testid="save-scenario"
+          >
+            <FloppyDisk size={16} />
+            {t('scenarios.save.button', 'Save')}
+          </Button>
+        }
+      />
       <BaseDialog.Portal>
         <BaseDialog.Backdrop
           className={cn(
@@ -81,19 +88,27 @@ export function SaveScenarioDialog() {
             <BaseDialog.Title className="font-display text-[var(--fs-lg)] text-[var(--ink-primary)]">
               {t('scenarios.save.title', 'Save Scenario')}
             </BaseDialog.Title>
-            <BaseDialog.Close render={
-              <button className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors">
-                <X size={20} />
-              </button>
-            } />
+            <BaseDialog.Close
+              render={
+                <button className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors">
+                  <X size={20} />
+                </button>
+              }
+            />
           </div>
-          
+
           <BaseDialog.Description className="text-[var(--fs-sm)] text-[var(--ink-muted)] mb-4">
-            {t('scenarios.save.desc', 'Save your current parameters to compare later. Maximum 10 scenarios.')}
+            {t(
+              'scenarios.save.desc',
+              'Save your current parameters to compare later. Maximum 10 scenarios.',
+            )}
           </BaseDialog.Description>
 
           <div className="flex flex-col gap-2 mb-6">
-            <label htmlFor="scenario-name" className="text-[var(--fs-sm)] text-[var(--ink-primary)]">
+            <label
+              htmlFor="scenario-name"
+              className="text-[var(--fs-sm)] text-[var(--ink-primary)]"
+            >
               {t('scenarios.save.nameLabel', 'Scenario Name')}
             </label>
             <input
@@ -108,19 +123,22 @@ export function SaveScenarioDialog() {
               className={cn(
                 'h-10 px-3 bg-[var(--bg-deep)] border rounded-[var(--radius-sm)] text-[var(--ink-primary)]',
                 'focus:outline-none focus:border-[var(--accent-cyan)] transition-colors',
-                error ? 'border-[var(--danger-fire)]' : 'border-[var(--ink-faint)]'
+                error ? 'border-[var(--danger-fire)]' : 'border-[var(--ink-faint)]',
               )}
               placeholder={t('scenarios.save.namePlaceholder', 'e.g., Extinction Event')}
               maxLength={60}
-              
             />
-            {error && <span className="text-[var(--fs-xs)] text-[var(--danger-fire)]">{error}</span>}
+            {error && (
+              <span className="text-[var(--fs-xs)] text-[var(--danger-fire)]">{error}</span>
+            )}
           </div>
 
           <div className="flex justify-end gap-3">
-            <BaseDialog.Close render={
-              <Button variant={"outline" as ButtonVariant}>{t('common.cancel', 'Cancel')}</Button>
-            } />
+            <BaseDialog.Close
+              render={
+                <Button variant={'outline' as ButtonVariant}>{t('common.cancel', 'Cancel')}</Button>
+              }
+            />
             <Button variant="primary" onClick={handleSave} data-testid="save-confirm">
               {t('scenarios.save.confirm', 'Save')}
             </Button>

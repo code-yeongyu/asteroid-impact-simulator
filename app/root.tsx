@@ -7,12 +7,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { lang, dir } = useMemo(() => {
     const pathLocale = location.pathname.split('/')[1];
     const validLang =
-      pathLocale != null && pathLocale !== '' && LOCALES.includes(pathLocale as (typeof LOCALES)[number])
+      pathLocale != null &&
+      pathLocale !== '' &&
+      LOCALES.includes(pathLocale as (typeof LOCALES)[number])
         ? pathLocale
         : 'en';
-    const dir = RTL_LOCALES.includes(validLang as (typeof RTL_LOCALES)[number])
-      ? 'rtl'
-      : 'ltr';
+    const dir = RTL_LOCALES.includes(validLang as (typeof RTL_LOCALES)[number]) ? 'rtl' : 'ltr';
     return { lang: validLang, dir };
   }, [location.pathname]);
 

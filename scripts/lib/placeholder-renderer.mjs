@@ -50,8 +50,20 @@ function renderCosmicVoid(width, height, seed) {
 
   // Two nebula blobs (teal NE, rust SW) — soft, subtle.
   const blobs = [
-    { cx: width * 0.78, cy: height * 0.22, r: Math.min(width, height) * 0.55, color: [22, 38, 52], strength: 0.55 },
-    { cx: width * 0.18, cy: height * 0.78, r: Math.min(width, height) * 0.45, color: [38, 22, 18], strength: 0.4 },
+    {
+      cx: width * 0.78,
+      cy: height * 0.22,
+      r: Math.min(width, height) * 0.55,
+      color: [22, 38, 52],
+      strength: 0.55,
+    },
+    {
+      cx: width * 0.18,
+      cy: height * 0.78,
+      r: Math.min(width, height) * 0.45,
+      color: [38, 22, 18],
+      strength: 0.4,
+    },
   ];
 
   for (let y = 0; y < height; y++) {
@@ -137,12 +149,7 @@ function renderAsteroidSphere(width, height, seed, palette) {
     const n10 = noise[y0 * noiseGrid + x1];
     const n01 = noise[y1 * noiseGrid + x0];
     const n11 = noise[y1 * noiseGrid + x1];
-    return (
-      n00 * (1 - ax) * (1 - ay) +
-      n10 * ax * (1 - ay) +
-      n01 * (1 - ax) * ay +
-      n11 * ax * ay
-    );
+    return n00 * (1 - ax) * (1 - ay) + n10 * ax * (1 - ay) + n01 * (1 - ax) * ay + n11 * ax * ay;
   };
 
   // Light direction (upper-right cool rim, classic cosmic shot).
@@ -280,8 +287,8 @@ function renderEarth(width, height, seed) {
 // ---- Public API ---------------------------------------------------------------
 
 const PALETTES = {
-  iron: { base: [120, 100, 92], rim: [120, 168, 220] },     // dark steel + cool rim
-  rocky: { base: [128, 116, 96], rim: [180, 200, 220] },    // grey-brown + neutral rim
+  iron: { base: [120, 100, 92], rim: [120, 168, 220] }, // dark steel + cool rim
+  rocky: { base: [128, 116, 96], rim: [180, 200, 220] }, // grey-brown + neutral rim
   cometary: { base: [210, 220, 230], rim: [140, 200, 240] }, // dirty-ice + blue rim
 };
 

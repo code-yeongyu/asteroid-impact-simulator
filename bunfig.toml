@@ -19,7 +19,17 @@ arrowParens = "always"
 endOfLine = "lf"
 
 [lint]
-ignorePatterns = ["dist/**", "build/**", "node_modules/**", ".husky/**", ".react-router/**", "playwright-report/**", "test-results/**", "scripts/**", "public/**"]
+ignorePatterns = [
+  "dist/**",
+  "build/**",
+  "node_modules/**",
+  ".husky/**",
+  ".react-router/**",
+  "playwright-report/**",
+  "test-results/**",
+  "scripts/**",
+  "public/**",
+]
 
 # Browser + ES2022, not Bun's combined server/browser globals.
 # Keep explicit mismatches only; see the JS fixture in test:toolchain.
@@ -220,13 +230,16 @@ ignorePatterns = ["dist/**", "build/**", "node_modules/**", ".husky/**", ".react
 "no-empty-pattern" = ["error", { allowObjectPatternsAsParameters = false }]
 "no-empty-static-block" = "error"
 "no-ex-assign" = "error"
-"no-extra-boolean-cast" = ["error", {  }]
+"no-extra-boolean-cast" = ["error", {}]
 "no-fallthrough" = ["error", { allowEmptyCase = false, reportUnusedFallthroughComment = false }]
 "no-func-assign" = "error"
 "no-global-assign" = ["error", { exceptions = [] }]
 "no-import-assign" = "error"
-"no-invalid-regexp" = ["error", {  }]
-"no-irregular-whitespace" = ["error", { skipComments = false, skipJSXText = false, skipRegExps = false, skipStrings = true, skipTemplates = false }]
+"no-invalid-regexp" = ["error", {}]
+"no-irregular-whitespace" = [
+  "error",
+  { skipComments = false, skipJSXText = false, skipRegExps = false, skipStrings = true, skipTemplates = false },
+]
 "no-loss-of-precision" = "error"
 "no-misleading-character-class" = ["error", { allowEscape = false }]
 "no-new-native-nonconstructor" = "error"
@@ -270,7 +283,10 @@ ignorePatterns = ["dist/**", "build/**", "node_modules/**", ".husky/**", ".react
 "typescript/no-unnecessary-type-constraint" = "error"
 "typescript/no-unsafe-declaration-merging" = "error"
 "typescript/no-unsafe-function-type" = "error"
-"typescript/no-unused-expressions" = ["error", { allowShortCircuit = false, allowTaggedTemplates = false, allowTernary = false }]
+"typescript/no-unused-expressions" = [
+  "error",
+  { allowShortCircuit = false, allowTaggedTemplates = false, allowTernary = false },
+]
 "typescript/no-unused-vars" = "error"
 "typescript/no-wrapper-object-types" = "error"
 "typescript/prefer-as-const" = "error"
@@ -292,7 +308,10 @@ ignorePatterns = ["dist/**", "build/**", "node_modules/**", ".husky/**", ".react
 "react/no-render-return-value" = "error"
 "react/no-string-refs" = "error"
 "react/no-unescaped-entities" = "error"
-"react/no-unknown-property" = ["error", { ignore = ["args", "attach", "object", "rotation", "position", "scale", "intensity", "geometry", "material", "castShadow", "receiveShadow", "transparent", "opacity", "roughness", "metalness", "emissive", "envMapIntensity", "side", "wireframe", "flatShading", "color"], requireDataLowercase = false }]
+"react/no-unknown-property" = [
+  "error",
+  { ignore = ["args", "attach", "object", "rotation", "position", "scale", "intensity", "geometry", "material", "castShadow", "receiveShadow", "transparent", "opacity", "roughness", "metalness", "emissive", "envMapIntensity", "side", "wireframe", "flatShading", "color"], requireDataLowercase = false },
+]
 "react/prop-types" = "error"
 "react/require-render-return" = "error"
 "react/rules-of-hooks" = "error"
@@ -311,19 +330,44 @@ ignorePatterns = ["dist/**", "build/**", "node_modules/**", ".husky/**", ".react
 "jsx-a11y/html-has-lang" = "error"
 "jsx-a11y/iframe-has-title" = "error"
 "jsx-a11y/img-redundant-alt" = "error"
-"jsx-a11y/interactive-supports-focus" = ["error", { tabbable = ["button", "checkbox", "link", "searchbox", "spinbutton", "switch", "textbox"] }]
+"jsx-a11y/interactive-supports-focus" = [
+  "error",
+  { tabbable = ["button", "checkbox", "link", "searchbox", "spinbutton", "switch", "textbox"] },
+]
 "jsx-a11y/label-has-associated-control" = "error"
 "jsx-a11y/media-has-caption" = "error"
 "jsx-a11y/mouse-events-have-key-events" = "error"
 "jsx-a11y/no-access-key" = "error"
 "jsx-a11y/no-autofocus" = "error"
 "jsx-a11y/no-distracting-elements" = "error"
-"jsx-a11y/no-interactive-element-to-noninteractive-role" = ["error", { tr = ["none", "presentation"], canvas = ["img"] }]
-"jsx-a11y/no-noninteractive-element-interactions" = ["error", { handlers = ["onClick", "onError", "onLoad", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"], alert = ["onKeyUp", "onKeyDown", "onKeyPress"], body = ["onError", "onLoad"], dialog = ["onKeyUp", "onKeyDown", "onKeyPress"], iframe = ["onError", "onLoad"], img = ["onError", "onLoad"] }]
-"jsx-a11y/no-noninteractive-element-to-interactive-role" = ["error", { ul = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], ol = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], li = ["menuitem", "menuitemradio", "menuitemcheckbox", "option", "row", "tab", "treeitem"], table = ["grid"], td = ["gridcell"], fieldset = ["radiogroup", "presentation"] }]
-"jsx-a11y/no-noninteractive-tabindex" = ["error", { tags = [], roles = ["tabpanel"], allowExpressionValues = true }]
+"jsx-a11y/no-interactive-element-to-noninteractive-role" = [
+  "error",
+  { tr = ["none", "presentation"], canvas = ["img"] },
+]
+"jsx-a11y/no-noninteractive-element-interactions" = [
+  "error",
+  { handlers = ["onClick", "onError", "onLoad", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"], alert = ["onKeyUp", "onKeyDown", "onKeyPress"], body = ["onError", "onLoad"], dialog = ["onKeyUp", "onKeyDown", "onKeyPress"], iframe = ["onError", "onLoad"], img = ["onError", "onLoad"] },
+]
+"jsx-a11y/no-noninteractive-element-to-interactive-role" = [
+  "error",
+  { ul = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], ol = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], li = ["menuitem", "menuitemradio", "menuitemcheckbox", "option", "row", "tab", "treeitem"], table = ["grid"], td = ["gridcell"], fieldset = ["radiogroup", "presentation"] },
+]
+"jsx-a11y/no-noninteractive-tabindex" = [
+  "error",
+  { tags = [], roles = ["tabpanel"], allowExpressionValues = true },
+]
 "jsx-a11y/no-redundant-roles" = "error"
-"jsx-a11y/no-static-element-interactions" = ["error", { allowExpressionValues = true, handlers = ["onClick", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"] }]
+"jsx-a11y/no-static-element-interactions" = [
+  "error",
+  { allowExpressionValues = true, handlers = [
+    "onClick",
+    "onMouseDown",
+    "onMouseUp",
+    "onKeyPress",
+    "onKeyDown",
+    "onKeyUp",
+  ] },
+]
 "jsx-a11y/role-has-required-aria-props" = "error"
 "jsx-a11y/role-supports-aria-props" = "error"
 "jsx-a11y/scope" = "error"
@@ -337,7 +381,10 @@ files = ["**/*.ts", "**/*.tsx"]
 "prefer-const" = ["error", { destructuring = "any", ignoreReadBeforeAssign = false }]
 "prefer-rest-params" = "error"
 "prefer-spread" = "error"
-"typescript/no-unused-vars" = ["error", { argsIgnorePattern = "^_", caughtErrorsIgnorePattern = "^_", caughtErrors = "all" }]
+"typescript/no-unused-vars" = [
+  "error",
+  { argsIgnorePattern = "^_", caughtErrorsIgnorePattern = "^_", caughtErrors = "all" },
+]
 "typescript/await-thenable" = "error"
 "typescript/no-array-delete" = "error"
 "typescript/no-base-to-string" = "error"

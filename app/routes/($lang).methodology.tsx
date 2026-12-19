@@ -27,7 +27,8 @@ const CITATIONS = [
     key: 'collins2005',
     authors: 'Collins, G. S., Melosh, H. J., & Marcus, R. A.',
     year: 2005,
-    title: 'Earth Impact Effects Program: A Web-based computer program for calculating the regional environmental consequences of a meteoroid impact on Earth',
+    title:
+      'Earth Impact Effects Program: A Web-based computer program for calculating the regional environmental consequences of a meteoroid impact on Earth',
     journal: 'Meteoritics & Planetary Science',
     doi: '10.1111/j.1945-5100.2005.tb00157.x',
   },
@@ -65,11 +66,30 @@ const CITATIONS = [
 ];
 
 const LIMITATIONS = [
-  { label: 'Tsunami modeling', description: 'Oceanic impact tsunami propagation is not calculated. Coastal effects require separate hydrodynamic simulation.' },
-  { label: 'Casualty estimates', description: 'No population density data is used. Casualty and fatality projections are intentionally excluded.' },
-  { label: 'Atmospheric chemistry', description: 'Ozone depletion, dust injection, and long-term climate effects are not modeled.' },
-  { label: 'Fragmentation', description: 'Rubble-pile asteroid breakup in atmosphere is simplified; discrete fragment tracking is not performed.' },
-  { label: 'Terrain coupling', description: 'Local geology (bedrock vs. sediment) is approximated; site-specific ground coupling is not simulated.' },
+  {
+    label: 'Tsunami modeling',
+    description:
+      'Oceanic impact tsunami propagation is not calculated. Coastal effects require separate hydrodynamic simulation.',
+  },
+  {
+    label: 'Casualty estimates',
+    description:
+      'No population density data is used. Casualty and fatality projections are intentionally excluded.',
+  },
+  {
+    label: 'Atmospheric chemistry',
+    description: 'Ozone depletion, dust injection, and long-term climate effects are not modeled.',
+  },
+  {
+    label: 'Fragmentation',
+    description:
+      'Rubble-pile asteroid breakup in atmosphere is simplified; discrete fragment tracking is not performed.',
+  },
+  {
+    label: 'Terrain coupling',
+    description:
+      'Local geology (bedrock vs. sediment) is approximated; site-specific ground coupling is not simulated.',
+  },
 ];
 
 export default function MethodologyPage(): React.ReactElement {
@@ -78,7 +98,9 @@ export default function MethodologyPage(): React.ReactElement {
   const { t } = useTranslation('methodology');
 
   const title = t('meta.title', { defaultValue: 'Methodology' });
-  const description = t('meta.description', { defaultValue: 'Scientific methodology behind the Asteroid Impact Simulator' });
+  const description = t('meta.description', {
+    defaultValue: 'Scientific methodology behind the Asteroid Impact Simulator',
+  });
 
   return (
     <>
@@ -104,57 +126,98 @@ export default function MethodologyPage(): React.ReactElement {
             </div>
 
             <main className="flex-1 min-w-0 space-y-16 lg:space-y-24">
-              <Section id="overview" number={1} title={t('sections.overview', { defaultValue: 'Overview' })}>
+              <Section
+                id="overview"
+                number={1}
+                title={t('sections.overview', { defaultValue: 'Overview' })}
+              >
                 <p>{t('overview.p1')}</p>
                 <p>{t('overview.p2')}</p>
-                <p>{t('overview.accuracy', { defaultValue: 'Results are accurate to within ±5% for typical asteroid parameters, validated against the Collins et al. (2005) golden test suite.' })}</p>
+                <p>
+                  {t('overview.accuracy', {
+                    defaultValue:
+                      'Results are accurate to within ±5% for typical asteroid parameters, validated against the Collins et al. (2005) golden test suite.',
+                  })}
+                </p>
               </Section>
 
-              <Section id="kinetic-energy" number={2} title={t('sections.kineticEnergy', { defaultValue: 'Kinetic Energy' })}>
+              <Section
+                id="kinetic-energy"
+                number={2}
+                title={t('sections.kineticEnergy', { defaultValue: 'Kinetic Energy' })}
+              >
                 <p>{t('kineticEnergy.p1')}</p>
                 <FormulaBlock
                   tex="E = \\frac{1}{2} m v^2"
-                  caption={t('kineticEnergy.energyCaption', { defaultValue: 'Kinetic energy of the impactor' })}
+                  caption={t('kineticEnergy.energyCaption', {
+                    defaultValue: 'Kinetic energy of the impactor',
+                  })}
                 />
                 <p>{t('kineticEnergy.p2')}</p>
                 <FormulaBlock
                   tex="m = \\frac{4}{3} \\pi r^3 \\rho"
-                  caption={t('kineticEnergy.massCaption', { defaultValue: 'Mass from diameter and density' })}
+                  caption={t('kineticEnergy.massCaption', {
+                    defaultValue: 'Mass from diameter and density',
+                  })}
                 />
               </Section>
 
-              <Section id="atmospheric-entry" number={3} title={t('sections.atmosphericEntry', { defaultValue: 'Atmospheric Entry' })}>
+              <Section
+                id="atmospheric-entry"
+                number={3}
+                title={t('sections.atmosphericEntry', { defaultValue: 'Atmospheric Entry' })}
+              >
                 <p>{t('atmosphericEntry.p1')}</p>
                 <p>{t('atmosphericEntry.p2')}</p>
                 <FormulaBlock
                   tex="h_b \\approx 2.5 \\cdot \\rho_i^{0.33} \\cdot D^{0.75} \\cdot v^{0.9} \\cdot \\sin(\\theta)^{0.5}"
-                  caption={t('atmosphericEntry.airburstCaption', { defaultValue: 'Airburst altitude (Collins 2005 eq. A1)' })}
+                  caption={t('atmosphericEntry.airburstCaption', {
+                    defaultValue: 'Airburst altitude (Collins 2005 eq. A1)',
+                  })}
                 />
               </Section>
 
-              <Section id="crater-diameter" number={4} title={t('sections.craterDiameter', { defaultValue: 'Crater Diameter' })}>
+              <Section
+                id="crater-diameter"
+                number={4}
+                title={t('sections.craterDiameter', { defaultValue: 'Crater Diameter' })}
+              >
                 <p>{t('craterDiameter.p1')}</p>
                 <FormulaBlock
                   tex="D \\approx 1.8 \\cdot \\rho_t^{-0.11} \\cdot \\rho_i^{0.33} \\cdot g^{-0.22} \\cdot E^{0.28}"
-                  caption={t('craterDiameter.craterCaption', { defaultValue: 'Transient crater diameter (Schmidt-Housen scaling)' })}
+                  caption={t('craterDiameter.craterCaption', {
+                    defaultValue: 'Transient crater diameter (Schmidt-Housen scaling)',
+                  })}
                 />
                 <p>{t('craterDiameter.p2')}</p>
               </Section>
 
-              <Section id="fireball-thermal" number={5} title={t('sections.fireballThermal', { defaultValue: 'Fireball & Thermal' })}>
+              <Section
+                id="fireball-thermal"
+                number={5}
+                title={t('sections.fireballThermal', { defaultValue: 'Fireball & Thermal' })}
+              >
                 <p>{t('fireballThermal.p1')}</p>
                 <FormulaBlock
                   tex="R_f = 0.002 \\cdot E^{1/3}"
-                  caption={t('fireballThermal.fireballCaption', { defaultValue: 'Fireball radius (km) from energy (Mt)' })}
+                  caption={t('fireballThermal.fireballCaption', {
+                    defaultValue: 'Fireball radius (km) from energy (Mt)',
+                  })}
                 />
                 <p>{t('fireballThermal.p2')}</p>
                 <FormulaBlock
                   tex="F = \\frac{K \\cdot E}{2 \\pi r^2}"
-                  caption={t('fireballThermal.fluxCaption', { defaultValue: 'Thermal flux at distance r' })}
+                  caption={t('fireballThermal.fluxCaption', {
+                    defaultValue: 'Thermal flux at distance r',
+                  })}
                 />
               </Section>
 
-              <Section id="air-blast" number={6} title={t('sections.airBlast', { defaultValue: 'Air Blast' })}>
+              <Section
+                id="air-blast"
+                number={6}
+                title={t('sections.airBlast', { defaultValue: 'Air Blast' })}
+              >
                 <p>{t('airBlast.p1')}</p>
                 <p>{t('airBlast.p2')}</p>
                 <ul className="list-disc pl-5 space-y-1 text-[var(--ink-muted)]">
@@ -165,28 +228,61 @@ export default function MethodologyPage(): React.ReactElement {
                 </ul>
               </Section>
 
-              <Section id="seismic" number={7} title={t('sections.seismic', { defaultValue: 'Seismic Effects' })}>
+              <Section
+                id="seismic"
+                number={7}
+                title={t('sections.seismic', { defaultValue: 'Seismic Effects' })}
+              >
                 <p>{t('seismic.p1')}</p>
                 <FormulaBlock
                   tex="M_w = 0.67 \\cdot \\log_{10}(E) - 5.87"
-                  caption={t('seismic.magnitudeCaption', { defaultValue: 'Moment magnitude from impact energy (Melosh 1989)' })}
+                  caption={t('seismic.magnitudeCaption', {
+                    defaultValue: 'Moment magnitude from impact energy (Melosh 1989)',
+                  })}
                 />
                 <p>{t('seismic.p2')}</p>
               </Section>
 
-              <Section id="civilization-risk" number={8} title={t('sections.civilizationRisk', { defaultValue: 'Civilization Risk' })}>
+              <Section
+                id="civilization-risk"
+                number={8}
+                title={t('sections.civilizationRisk', { defaultValue: 'Civilization Risk' })}
+              >
                 <p>{t('civilizationRisk.p1')}</p>
                 <p>{t('civilizationRisk.p2')}</p>
-                <p>{t('civilizationRisk.torino', { defaultValue: 'The Torino Scale (0–10) is referenced for public communication of impact hazard.' })}</p>
+                <p>
+                  {t('civilizationRisk.torino', {
+                    defaultValue:
+                      'The Torino Scale (0–10) is referenced for public communication of impact hazard.',
+                  })}
+                </p>
               </Section>
 
-              <Section id="limitations" number={9} title={t('sections.limitations', { defaultValue: 'Limitations' })}>
-                <p>{t('limitations.intro', { defaultValue: 'The simulator intentionally excludes the following effects to maintain scientific rigor and avoid false precision:' })}</p>
+              <Section
+                id="limitations"
+                number={9}
+                title={t('sections.limitations', { defaultValue: 'Limitations' })}
+              >
+                <p>
+                  {t('limitations.intro', {
+                    defaultValue:
+                      'The simulator intentionally excludes the following effects to maintain scientific rigor and avoid false precision:',
+                  })}
+                </p>
                 <LimitationsSection items={LIMITATIONS} />
               </Section>
 
-              <Section id="citations" number={10} title={t('sections.citations', { defaultValue: 'Citations' })}>
-                <p>{t('citations.intro', { defaultValue: 'All formulas and scaling laws are derived from peer-reviewed publications:' })}</p>
+              <Section
+                id="citations"
+                number={10}
+                title={t('sections.citations', { defaultValue: 'Citations' })}
+              >
+                <p>
+                  {t('citations.intro', {
+                    defaultValue:
+                      'All formulas and scaling laws are derived from peer-reviewed publications:',
+                  })}
+                </p>
                 <CitationsList citations={CITATIONS} />
               </Section>
             </main>

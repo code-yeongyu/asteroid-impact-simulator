@@ -20,11 +20,12 @@ export default function handleRequest(
     </HelmetProvider>,
   );
   const helmet = helmetContext.helmet;
-  const head = helmet == null
-    ? ''
-    : [helmet.title, helmet.meta, helmet.link, helmet.script]
-        .map((tag) => tag.toString())
-        .join('');
+  const head =
+    helmet == null
+      ? ''
+      : [helmet.title, helmet.meta, helmet.link, helmet.script]
+          .map((tag) => tag.toString())
+          .join('');
   const document = head === '' ? html : html.replace('</head>', `${head}</head>`);
 
   responseHeaders.set('Content-Type', 'text/html');

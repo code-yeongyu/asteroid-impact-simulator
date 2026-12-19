@@ -10,7 +10,12 @@ interface OpenGraphProps {
   description: string;
 }
 
-export function OpenGraph({ locale, page, title, description }: OpenGraphProps): React.ReactElement {
+export function OpenGraph({
+  locale,
+  page,
+  title,
+  description,
+}: OpenGraphProps): React.ReactElement {
   const url = canonicalUrl(locale, page);
   const ogLocale = locale.replace('-', '_');
 

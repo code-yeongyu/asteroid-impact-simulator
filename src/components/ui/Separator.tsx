@@ -1,4 +1,7 @@
-import { Separator as BaseSeparator, type SeparatorProps as BaseSeparatorProps } from '@base-ui/react/separator';
+import {
+  Separator as BaseSeparator,
+  type SeparatorProps as BaseSeparatorProps,
+} from '@base-ui/react/separator';
 import { forwardRef } from 'react';
 import { cn } from './cn';
 

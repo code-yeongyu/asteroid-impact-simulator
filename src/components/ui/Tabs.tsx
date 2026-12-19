@@ -49,11 +49,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         />
       </BaseTabs.List>
       {items.map((item) => (
-        <BaseTabs.Panel
-          key={item.value}
-          value={item.value}
-          className="text-[var(--ink-primary)]"
-        >
+        <BaseTabs.Panel key={item.value} value={item.value} className="text-[var(--ink-primary)]">
           {item.panel}
         </BaseTabs.Panel>
       ))}

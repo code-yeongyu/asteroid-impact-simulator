@@ -14,10 +14,10 @@
 
 ## QA Evidence
 
-| Command / Scenario | Evidence |
-| --- | --- |
+| Command / Scenario  | Evidence                 |
+| ------------------- | ------------------------ |
 | `bun run typecheck` | `.sisyphus/evidence/...` |
-| `bun run build` | `.sisyphus/evidence/...` |
+| `bun run build`     | `.sisyphus/evidence/...` |
 
 ## Reviewer
 

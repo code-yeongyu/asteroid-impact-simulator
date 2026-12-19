@@ -39,7 +39,7 @@ describe('Asteroid3D', () => {
     mockGetContext.mockReturnValue(null);
 
     render(<Asteroid3D type="iron" fallbackImage="/test-fallback.png" />);
-    
+
     const img = screen.getByRole('img', { name: 'iron asteroid' });
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute('src', '/test-fallback.png');
@@ -50,7 +50,7 @@ describe('Asteroid3D', () => {
     mockGetContext.mockReturnValue({});
 
     render(<Asteroid3D type="rocky" />);
-    
+
     // The container should have the aria-label for the interactive 3D canvas
     const container = screen.getByLabelText('Interactive 3D rocky asteroid');
     expect(container).toBeInTheDocument();

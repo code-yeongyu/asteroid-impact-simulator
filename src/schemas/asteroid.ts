@@ -1,4 +1,10 @@
-export { historicalEventSchema, impactInputSchema, locationSchema, savedScenarioSchema, scenarioSchema } from '../lib/schemas';
+export {
+  historicalEventSchema,
+  impactInputSchema,
+  locationSchema,
+  savedScenarioSchema,
+  scenarioSchema,
+} from '../lib/schemas';
 export type {
   ImpactInputForm,
   ParsedHistoricalEvent,

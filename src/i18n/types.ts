@@ -36,13 +36,7 @@ export type RtlLocale = (typeof RTL_LOCALES)[number];
 
 export const FALLBACK_LOCALE = 'en' as const;
 
-export const NAMESPACES = [
-  'common',
-  'simulator',
-  'methodology',
-  'landing',
-  'pwa',
-] as const;
+export const NAMESPACES = ['common', 'simulator', 'methodology', 'landing', 'pwa'] as const;
 
 export type Namespace = (typeof NAMESPACES)[number];
 

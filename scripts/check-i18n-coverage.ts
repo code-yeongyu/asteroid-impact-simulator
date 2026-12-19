@@ -88,9 +88,7 @@ function main(): number {
           : 100;
 
       if (missing.length > 0) {
-        console.error(
-          `[${locale}/${ns}] Missing keys (${coverage}% coverage):`,
-        );
+        console.error(`[${locale}/${ns}] Missing keys (${coverage}% coverage):`);
         for (const k of missing) {
           console.error(`  - ${k}`);
         }

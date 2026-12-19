@@ -12,7 +12,8 @@ export function useLocale(): string {
     }
     const pathLocale = location.pathname.split('/')[1];
     if (
-      pathLocale != null && pathLocale !== '' &&
+      pathLocale != null &&
+      pathLocale !== '' &&
       LOCALES.includes(pathLocale as (typeof LOCALES)[number])
     ) {
       return pathLocale;
@@ -23,14 +24,10 @@ export function useLocale(): string {
 
 export function useDirection(): 'ltr' | 'rtl' {
   const locale = useLocale();
-  return RTL_LOCALES.includes(locale as (typeof RTL_LOCALES)[number])
-    ? 'rtl'
-    : 'ltr';
+  return RTL_LOCALES.includes(locale as (typeof RTL_LOCALES)[number]) ? 'rtl' : 'ltr';
 }
 
-export function useRouteForLocale(
-  targetLocale: string,
-): string {
+export function useRouteForLocale(targetLocale: string): string {
   const location = useLocation();
   const currentLocale = useLocale();
 
@@ -38,9 +35,6 @@ export function useRouteForLocale(
     if (!LOCALES.includes(targetLocale as (typeof LOCALES)[number])) {
       return location.pathname;
     }
-    return location.pathname.replace(
-      new RegExp(`^/${currentLocale}(?=/|$)`),
-      `/${targetLocale}`,
-    );
+    return location.pathname.replace(new RegExp(`^/${currentLocale}(?=/|$)`), `/${targetLocale}`);
   }, [location.pathname, currentLocale, targetLocale]);
 }

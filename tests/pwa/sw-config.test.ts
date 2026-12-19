@@ -11,7 +11,9 @@ describe('service worker configuration', () => {
     const requiredPrimitives = ['precacheAndRoute(self.__WB_MANIFEST)', 'cleanupOutdatedCaches()'];
 
     // then
-    expect(requiredPrimitives.every((primitive) => serviceWorkerSource.includes(primitive))).toBe(true);
+    expect(requiredPrimitives.every((primitive) => serviceWorkerSource.includes(primitive))).toBe(
+      true,
+    );
   });
 
   it('registers a CacheFirst route for OpenFreeMap tiles with opaque responses', () => {
@@ -38,7 +40,12 @@ describe('service worker configuration', () => {
     const serviceWorkerSource = readFileSync('src/sw.ts', 'utf8');
 
     // when
-    const denylistPatterns = ['/^\\/api\\//', '/^\\/sw\\.js$/', '/\\.json$/', '/^\\/manifest\\.webmanifest$/'];
+    const denylistPatterns = [
+      '/^\\/api\\//',
+      '/^\\/sw\\.js$/',
+      '/\\.json$/',
+      '/^\\/manifest\\.webmanifest$/',
+    ];
 
     // then
     expect(denylistPatterns.every((pattern) => serviceWorkerSource.includes(pattern))).toBe(true);
