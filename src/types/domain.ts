@@ -1,4 +1,11 @@
-import type { AtmosphericOutcome, CivilizationRisk as PhysicsCivilizationRisk, ImpactorClass, OverpressureRadii, SeismicResult, ThermalRadiationRadii } from '../lib/physics';
+import type {
+  AtmosphericOutcome,
+  CivilizationRisk as PhysicsCivilizationRisk,
+  ImpactorClass,
+  OverpressureRadii,
+  SeismicResult,
+  ThermalRadiationRadii,
+} from '../lib/physics';
 import type {
   Degrees,
   Joules,

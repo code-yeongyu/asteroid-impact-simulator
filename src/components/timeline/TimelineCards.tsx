@@ -54,21 +54,21 @@ export function TimelineCards({ className }: TimelineCardsProps) {
   ];
 
   return (
-    <div 
-      className={cn("flex flex-col gap-4 relative", className)}
+    <div
+      className={cn('flex flex-col gap-4 relative', className)}
       role="feed"
       aria-label={t('timeline.ariaLabel')}
     >
       {/* Vertical connecting line */}
-      <div 
-        className="absolute left-6 top-8 bottom-8 w-px bg-[var(--ink-faint)] -z-10" 
+      <div
+        className="absolute left-6 top-8 bottom-8 w-px bg-[var(--ink-faint)] -z-10"
         aria-hidden="true"
       />
-      
+
       {snapshots.map((snapshot, index) => (
         <div key={snapshot.id} className="relative pl-12">
           {/* Timeline node dot */}
-          <div 
+          <div
             className="absolute left-[22px] top-6 w-2 h-2 rounded-full bg-[var(--accent-cyan)] shadow-[0_0_8px_var(--accent-cyan)] -translate-x-1/2"
             aria-hidden="true"
           />

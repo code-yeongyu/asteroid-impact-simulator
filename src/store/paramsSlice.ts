@@ -2,7 +2,14 @@ import type { StateCreator } from 'zustand';
 import * as physics from '../lib/physics';
 import type { AppStoreBase, SimStateSlice } from '../lib/store/types';
 import { decodeHydratedParams } from '../lib/url';
-import type { AsteroidParams, DamageZone, DomainImpactResult, LocationPick, TimelineSnapshot, TorinoLevel } from '../types';
+import type {
+  AsteroidParams,
+  DamageZone,
+  DomainImpactResult,
+  LocationPick,
+  TimelineSnapshot,
+  TorinoLevel,
+} from '../types';
 import {
   degrees,
   joules,
@@ -170,7 +177,8 @@ export function computeDomainImpactResult(params: AsteroidParams): DomainImpactR
     atmosphericOutcome: result.atmospheric_outcome,
     burstAltitude: result.burst_altitude_km === null ? null : kilometers(result.burst_altitude_km),
     finalVelocity: metersPerSecond(result.final_velocity_kms * METERS_PER_KILOMETER),
-    craterDiameter: result.crater_diameter_km === null ? null : kilometers(result.crater_diameter_km),
+    craterDiameter:
+      result.crater_diameter_km === null ? null : kilometers(result.crater_diameter_km),
     craterDepth: result.crater_depth_km === null ? null : kilometers(result.crater_depth_km),
     fireballRadius: kilometers(result.fireball_radius_km),
     damageZones: toDamageZones(result),

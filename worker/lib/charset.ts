@@ -1,9 +1,14 @@
-const TEXT_CONTENT_TYPE_PATTERN = /^(text\/|application\/(javascript|json|manifest\+json|xml)|image\/svg\+xml)/i;
+const TEXT_CONTENT_TYPE_PATTERN =
+  /^(text\/|application\/(javascript|json|manifest\+json|xml)|image\/svg\+xml)/i;
 const CHARSET_PATTERN = /;\s*charset=/i;
 
 export function withTextCharset(response: Response): Response {
   const contentType = response.headers.get('Content-Type');
-  if (contentType === null || !TEXT_CONTENT_TYPE_PATTERN.test(contentType) || CHARSET_PATTERN.test(contentType)) {
+  if (
+    contentType === null ||
+    !TEXT_CONTENT_TYPE_PATTERN.test(contentType) ||
+    CHARSET_PATTERN.test(contentType)
+  ) {
     return response;
   }
 

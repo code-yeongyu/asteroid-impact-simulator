@@ -1,6 +1,13 @@
 import { impactInputSchema } from '../schemas';
 import type { AsteroidParams } from '../../types';
-import { degrees, kilogramsPerCubicMeter, latitude, longitude, meters, metersPerSecond } from '../../types';
+import {
+  degrees,
+  kilogramsPerCubicMeter,
+  latitude,
+  longitude,
+  meters,
+  metersPerSecond,
+} from '../../types';
 
 const METERS_PER_KILOMETER = 1000;
 const DECIMAL_PRECISION = 6;
@@ -73,7 +80,10 @@ function hasShareParam(searchParams: URLSearchParams): boolean {
   return false;
 }
 
-function parseShareNumber(searchParams: URLSearchParams, aliases: ParamAliases): number | null | undefined {
+function parseShareNumber(
+  searchParams: URLSearchParams,
+  aliases: ParamAliases,
+): number | null | undefined {
   const value = readAliasedValue(searchParams, aliases);
   if (value === null) {
     return undefined;
@@ -135,7 +145,10 @@ export function encodeShareUrl(params: AsteroidParams): string {
   return `?${encodeShareParams(params).toString()}`;
 }
 
-export function decodeShareUrl(input: string | URLSearchParams, fallbackParams: AsteroidParams = DEFAULT_SHARE_PARAMS): AsteroidParams | null {
+export function decodeShareUrl(
+  input: string | URLSearchParams,
+  fallbackParams: AsteroidParams = DEFAULT_SHARE_PARAMS,
+): AsteroidParams | null {
   const searchParams = normalizeSearchParams(input);
   if (!hasShareParam(searchParams)) {
     return null;
@@ -163,7 +176,10 @@ export function decodeShareUrl(input: string | URLSearchParams, fallbackParams: 
   return parsed.success ? parsed.data : null;
 }
 
-export function buildShareUrl(params: AsteroidParams, location: Pick<Location, 'origin' | 'pathname'>): string {
+export function buildShareUrl(
+  params: AsteroidParams,
+  location: Pick<Location, 'origin' | 'pathname'>,
+): string {
   return `${location.origin}${location.pathname}${encodeShareUrl(params)}`;
 }
 

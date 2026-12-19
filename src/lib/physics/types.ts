@@ -5,12 +5,7 @@ export type ImpactorClass = 'cometary' | 'rocky' | 'iron';
 export type AtmosphericOutcome = 'airburst' | 'fragments' | 'intact';
 
 export type CivilizationRisk =
-  | 'negligible'
-  | 'local'
-  | 'regional'
-  | 'continental'
-  | 'global'
-  | 'extinction';
+  'negligible' | 'local' | 'regional' | 'continental' | 'global' | 'extinction';
 
 export interface ImpactInput {
   diameter_m: number;

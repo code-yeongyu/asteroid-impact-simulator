@@ -17,9 +17,7 @@ export function FormulaBlock({ tex, caption }: FormulaBlockProps): React.ReactEl
         aria-label={caption ?? 'Formula'}
         dangerouslySetInnerHTML={{ __html: markup }}
       />
-      {error != null && (
-        <pre className="text-[var(--danger-fire)] text-sm mt-2">{error}</pre>
-      )}
+      {error != null && <pre className="text-[var(--danger-fire)] text-sm mt-2">{error}</pre>}
       {caption != null && (
         <figcaption className="text-center text-[var(--ink-muted)] text-sm mt-3">
           {caption}
@@ -39,14 +37,15 @@ export function InlineFormula({ tex }: InlineFormulaProps): React.ReactElement {
   return (
     <span className="inline-block">
       <span dangerouslySetInnerHTML={{ __html: markup }} />
-      {error != null && (
-        <span className="text-[var(--danger-fire)] text-xs">{error}</span>
-      )}
+      {error != null && <span className="text-[var(--danger-fire)] text-xs">{error}</span>}
     </span>
   );
 }
 
-function useFormulaMarkup(tex: string, displayMode: boolean): { markup: string; error: string | null } {
+function useFormulaMarkup(
+  tex: string,
+  displayMode: boolean,
+): { markup: string; error: string | null } {
   return useMemo(() => {
     try {
       return {

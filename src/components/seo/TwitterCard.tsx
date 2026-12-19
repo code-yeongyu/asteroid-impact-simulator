@@ -10,7 +10,12 @@ interface TwitterCardProps {
   description: string;
 }
 
-export function TwitterCard({ locale, page, title, description }: TwitterCardProps): React.ReactElement {
+export function TwitterCard({
+  locale,
+  page,
+  title,
+  description,
+}: TwitterCardProps): React.ReactElement {
   const url = canonicalUrl(locale, page);
 
   return (

@@ -10,10 +10,20 @@ export interface ReferenceMarker {
 }
 
 export const REFERENCE_IMPACTS: ReferenceMarker[] = [
-  { id: 'chelyabinsk', nameKey: 'charts.reference.chelyabinsk', diameter: 20, energy: 440 * 4.184e12 }, // 440 kt
+  {
+    id: 'chelyabinsk',
+    nameKey: 'charts.reference.chelyabinsk',
+    diameter: 20,
+    energy: 440 * 4.184e12,
+  }, // 440 kt
   { id: 'tunguska', nameKey: 'charts.reference.tunguska', diameter: 60, energy: 12 * 4.184e15 }, // 12 Mt
   { id: 'barringer', nameKey: 'charts.reference.barringer', diameter: 50, energy: 10 * 4.184e15 }, // 10 Mt
-  { id: 'chicxulub', nameKey: 'charts.reference.chicxulub', diameter: 10000, energy: 100 * 4.184e21 }, // 100 Tt
+  {
+    id: 'chicxulub',
+    nameKey: 'charts.reference.chicxulub',
+    diameter: 10000,
+    energy: 100 * 4.184e21,
+  }, // 100 Tt
 ];
 
 interface ReferenceMarkersProps {

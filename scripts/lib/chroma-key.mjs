@@ -21,10 +21,7 @@ import sharp from 'sharp';
  * @returns {Promise<import('sharp').Sharp>}
  */
 export async function stripChromaKey(input, keyConfig) {
-  const { data, info } = await input
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+  const { data, info } = await input.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 
   const [kr, kg, kb] = keyConfig.rgb;
   const tol = keyConfig.tolerance;

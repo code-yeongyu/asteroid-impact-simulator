@@ -79,7 +79,9 @@ async function main(): Promise<void> {
 
   const hashes = await collectHashes(buildDirectory);
   await patchHeaders(buildDirectory, hashes);
-  console.info(`csp-hashes: wrote ${hashes.length} inline script hash(es) to ${buildDirectory}/_headers`);
+  console.info(
+    `csp-hashes: wrote ${hashes.length} inline script hash(es) to ${buildDirectory}/_headers`,
+  );
 }
 
 await main();

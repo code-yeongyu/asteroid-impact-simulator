@@ -16,12 +16,7 @@
 
 export type EnergyUnit = 'kt' | 'Mt' | 'Tt';
 export type CivilizationRiskTier =
-  | 'negligible'
-  | 'local'
-  | 'regional'
-  | 'continental'
-  | 'global'
-  | 'extinction';
+  'negligible' | 'local' | 'regional' | 'continental' | 'global' | 'extinction';
 
 export interface GoldenImpactInputs {
   readonly diameter_m: number;

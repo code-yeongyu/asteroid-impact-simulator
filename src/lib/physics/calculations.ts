@@ -180,7 +180,10 @@ function calculateFragmentationAltitudeKm(input: ImpactInput): number {
   return ATMOSPHERIC_SCALE_HEIGHT_KM * Math.log(seaLevelDynamicPressure / strengthPascals);
 }
 
-function calculateAtmosphericEnergyFraction(input: ImpactInput, outcome: AtmosphericCalculation['outcome']): number {
+function calculateAtmosphericEnergyFraction(
+  input: ImpactInput,
+  outcome: AtmosphericCalculation['outcome'],
+): number {
   if (outcome === 'intact') {
     if (input.diameter_m >= 1000) {
       return 4 / 3;
@@ -206,7 +209,11 @@ export function calculateAtmosphericOutcome(input: ImpactInputLike): Atmospheric
   const fragmentationAltitudeKm = calculateFragmentationAltitudeKm(normalizedInput);
   const impactorClass = classifyImpactor(normalizedInput);
 
-  if (fragmentationAltitudeKm <= 0 || normalizedInput.diameter_m >= 1000 || impactorClass === 'iron') {
+  if (
+    fragmentationAltitudeKm <= 0 ||
+    normalizedInput.diameter_m >= 1000 ||
+    impactorClass === 'iron'
+  ) {
     const outcome = 'intact';
     const energyFraction = calculateAtmosphericEnergyFraction(normalizedInput, outcome);
 
@@ -253,7 +260,10 @@ export function calculateDeliveredEnergy(input: ImpactInputLike): EnergyEquivale
  *
  * @see Collins, Melosh & Marcus 2005, MAPS 40(6), DOI 10.1111/j.1945-5100.2005.tb00157.x, Eq. 21.
  */
-export function calculateCrater(input: ImpactInputLike, finalVelocityKms?: number): CraterCalculation | null {
+export function calculateCrater(
+  input: ImpactInputLike,
+  finalVelocityKms?: number,
+): CraterCalculation | null {
   const normalizedInput = normalizeImpactInput(input);
   const atmosphere = calculateAtmosphericOutcome(normalizedInput);
 

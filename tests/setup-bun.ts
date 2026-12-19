@@ -20,15 +20,20 @@ const windowPropertyNames = [
   'CustomEvent',
   'localStorage',
   'sessionStorage',
-  'getComputedStyle',
-  'requestAnimationFrame',
-  'cancelAnimationFrame',
 ] as const;
 
 for (const propertyName of windowPropertyNames) {
   Object.defineProperty(globalThis, propertyName, {
     configurable: true,
     value: dom.window[propertyName],
+  });
+}
+
+// Preserve the DOM receiver without binding constructors or changing their identity.
+for (const name of ['getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame'] as const) {
+  Object.defineProperty(globalThis, name, {
+    configurable: true,
+    value: dom.window[name]?.bind(dom.window),
   });
 }
 

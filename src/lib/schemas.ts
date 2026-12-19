@@ -68,7 +68,12 @@ export const locationSchema = z.object({
     .min(-180, VALIDATION_KEYS.longitudeMin)
     .max(180, VALIDATION_KEYS.longitudeMax)
     .transform(longitude),
-  label: z.string().trim().min(1, VALIDATION_KEYS.labelMin).max(120, VALIDATION_KEYS.labelMax).optional(),
+  label: z
+    .string()
+    .trim()
+    .min(1, VALIDATION_KEYS.labelMin)
+    .max(120, VALIDATION_KEYS.labelMax)
+    .optional(),
 });
 
 export const impactInputSchema = z.object({
@@ -99,7 +104,11 @@ export const impactInputSchema = z.object({
 export const savedScenarioSchema = z.object({
   kind: z.literal('scenario'),
   id: z.uuid(VALIDATION_KEYS.scenarioId),
-  name: z.string().trim().min(1, VALIDATION_KEYS.scenarioNameMin).max(80, VALIDATION_KEYS.scenarioNameMax),
+  name: z
+    .string()
+    .trim()
+    .min(1, VALIDATION_KEYS.scenarioNameMin)
+    .max(80, VALIDATION_KEYS.scenarioNameMax),
   params: impactInputSchema,
   createdAt: z.string().trim().min(1, VALIDATION_KEYS.scenarioCreatedAt),
   updatedAt: z.string().trim().min(1, VALIDATION_KEYS.scenarioUpdatedAt),
@@ -109,13 +118,18 @@ export const historicalEventSchema = z.object({
   kind: z.literal('historical'),
   id: z.string().trim().min(1, VALIDATION_KEYS.historicalId),
   nameKey: z.string().trim().min(1, VALIDATION_KEYS.historicalNameKey),
-  year: finiteNumberSchema(VALIDATION_KEYS.historicalYearNumber).int(VALIDATION_KEYS.historicalYearInteger),
+  year: finiteNumberSchema(VALIDATION_KEYS.historicalYearNumber).int(
+    VALIDATION_KEYS.historicalYearInteger,
+  ),
   location: locationSchema,
   params: impactInputSchema,
   summaryKey: z.string().trim().min(1, VALIDATION_KEYS.historicalSummaryKey),
 });
 
-export const scenarioSchema = z.discriminatedUnion('kind', [savedScenarioSchema, historicalEventSchema]);
+export const scenarioSchema = z.discriminatedUnion('kind', [
+  savedScenarioSchema,
+  historicalEventSchema,
+]);
 
 export const urlStateSchema = z.object({
   diameter: finiteNumberSchema(VALIDATION_KEYS.diameterNumber)

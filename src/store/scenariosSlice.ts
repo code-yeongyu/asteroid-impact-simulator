@@ -1,7 +1,14 @@
 import type { StateCreator } from 'zustand';
 import type { AppStoreBase, ScenarioSlice } from '../lib/store/types';
 import type { HistoricalEvent } from '../types';
-import { degrees, kilogramsPerCubicMeter, latitude, longitude, meters, metersPerSecond } from '../types';
+import {
+  degrees,
+  kilogramsPerCubicMeter,
+  latitude,
+  longitude,
+  meters,
+  metersPerSecond,
+} from '../types';
 import { scheduleImpactResult } from './paramsSlice';
 
 const MAX_SAVED_SCENARIOS = 10;
@@ -113,10 +120,10 @@ export const createScenariosSlice: StoreSlice<ScenarioSlice> = (set, get) => ({
   selectedScenarioId: null,
   saveScenario: (scenario) => {
     set((state) => ({
-      scenarios: [scenario, ...state.scenarios.filter((savedScenario) => savedScenario.id !== scenario.id)].slice(
-        0,
-        MAX_SAVED_SCENARIOS,
-      ),
+      scenarios: [
+        scenario,
+        ...state.scenarios.filter((savedScenario) => savedScenario.id !== scenario.id),
+      ].slice(0, MAX_SAVED_SCENARIOS),
       selectedScenarioId: scenario.id,
     }));
   },

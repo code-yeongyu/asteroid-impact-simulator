@@ -18,10 +18,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
   return (
     <div ref={ref} className={cn('flex flex-col gap-2', className)}>
       {label !== undefined && (
-        <label
-          htmlFor={fieldId}
-          className="text-[var(--fs-sm)] text-[var(--ink-muted)]"
-        >
+        <label htmlFor={fieldId} className="text-[var(--fs-sm)] text-[var(--ink-muted)]">
           {label}
         </label>
       )}

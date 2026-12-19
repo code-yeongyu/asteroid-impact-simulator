@@ -1,4 +1,5 @@
 [install]
+minimumReleaseAge = 86400
 cache = true
 
 [run]
@@ -7,3 +8,423 @@ shell = "bun"
 [test]
 preload = ["./tests/setup-bun.ts"]
 pathIgnorePatterns = ["tests/e2e/**", "tests/a11y/**", "tests/visual/**", "tests/components/**"]
+
+[fmt]
+semi = true
+singleQuote = true
+trailingComma = "all"
+tabWidth = 2
+printWidth = 100
+arrowParens = "always"
+endOfLine = "lf"
+
+[lint]
+ignorePatterns = [
+  "dist/**",
+  "build/**",
+  "node_modules/**",
+  ".husky/**",
+  ".react-router/**",
+  "playwright-report/**",
+  "test-results/**",
+  "scripts/**",
+  "public/**",
+]
+
+# Browser + ES2022, not Bun's combined server/browser globals.
+# Keep explicit mismatches only; see the JS fixture in test:toolchain.
+[lint.globals]
+"AICreateMonitor" = "off"
+"AbortPaymentEvent" = "off"
+"AggregateError" = "readonly"
+"Array" = "readonly"
+"ArrayBuffer" = "readonly"
+"AsyncDisposableStack" = "off"
+"Atomics" = "readonly"
+"BackgroundFetchEvent" = "off"
+"BackgroundFetchUpdateUIEvent" = "off"
+"BigInt" = "readonly"
+"BigInt64Array" = "readonly"
+"BigUint64Array" = "readonly"
+"Boolean" = "readonly"
+"Buffer" = "off"
+"BuildError" = "off"
+"BuildMessage" = "off"
+"Bun" = "off"
+"CSPViolationReportBody" = "off"
+"CSSFunctionDeclarations" = "off"
+"CSSFunctionDescriptors" = "off"
+"CSSFunctionRule" = "off"
+"CanMakePaymentEvent" = "off"
+"Client" = "off"
+"Clients" = "off"
+"ClipboardChangeEvent" = "off"
+"CommandEvent" = "off"
+"CreateMonitor" = "off"
+"DataView" = "readonly"
+"Date" = "readonly"
+"DevicePosture" = "off"
+"DigitalCredential" = "off"
+"DisposableStack" = "off"
+"Error" = "readonly"
+"EvalError" = "readonly"
+"ExtendableCookieChangeEvent" = "off"
+"ExtendableEvent" = "off"
+"ExtendableMessageEvent" = "off"
+"FetchEvent" = "off"
+"FileSystemObserver" = "off"
+"FinalizationRegistry" = "readonly"
+"Float16Array" = "readonly"
+"Float32Array" = "readonly"
+"Float64Array" = "readonly"
+"Function" = "readonly"
+"HTMLRewriter" = "off"
+"HTMLSelectedContentElement" = "off"
+"IDBRecord" = "off"
+"Infinity" = "readonly"
+"InstallEvent" = "off"
+"Int16Array" = "readonly"
+"Int32Array" = "readonly"
+"Int8Array" = "readonly"
+"IntegrityViolationReportBody" = "off"
+"InterestEvent" = "off"
+"Intl" = "readonly"
+"JSON" = "readonly"
+"LanguageDetector" = "off"
+"Map" = "readonly"
+"Math" = "readonly"
+"NaN" = "readonly"
+"NavigationPrecommitController" = "off"
+"NotificationEvent" = "off"
+"Number" = "readonly"
+"Object" = "readonly"
+"Observable" = "off"
+"PaymentRequestEvent" = "off"
+"PeriodicSyncEvent" = "off"
+"Promise" = "readonly"
+"Proxy" = "readonly"
+"PushEvent" = "off"
+"PushMessageData" = "off"
+"PushSubscriptionChangeEvent" = "off"
+"QuotaExceededError" = "off"
+"RangeError" = "readonly"
+"ReferenceError" = "readonly"
+"Reflect" = "readonly"
+"RegExp" = "readonly"
+"ReportBody" = "off"
+"ResolveError" = "off"
+"ResolveMessage" = "off"
+"RestrictionTarget" = "off"
+"ServiceWorkerGlobalScope" = "off"
+"Set" = "readonly"
+"ShadowRealm" = "off"
+"SharedArrayBuffer" = "readonly"
+"SharedStorageAppendMethod" = "off"
+"SharedStorageClearMethod" = "off"
+"SharedStorageDeleteMethod" = "off"
+"SharedStorageModifierMethod" = "off"
+"SharedStorageSetMethod" = "off"
+"SpeechGrammar" = "off"
+"SpeechGrammarList" = "off"
+"SpeechRecognition" = "off"
+"SpeechRecognitionErrorEvent" = "off"
+"SpeechRecognitionEvent" = "off"
+"SpeechRecognitionPhrase" = "off"
+"String" = "readonly"
+"Subscriber" = "off"
+"Summarizer" = "off"
+"SuppressedError" = "off"
+"Symbol" = "readonly"
+"SyncEvent" = "off"
+"SyntaxError" = "readonly"
+"Translator" = "off"
+"TypeError" = "readonly"
+"URIError" = "readonly"
+"Uint16Array" = "readonly"
+"Uint32Array" = "readonly"
+"Uint8Array" = "readonly"
+"Uint8ClampedArray" = "readonly"
+"Viewport" = "off"
+"WeakMap" = "readonly"
+"WeakRef" = "readonly"
+"WeakSet" = "readonly"
+"WindowClient" = "off"
+"WorkerGlobalScope" = "off"
+"WorkerLocation" = "off"
+"WorkerNavigator" = "off"
+"__dirname" = "off"
+"__filename" = "off"
+"clearImmediate" = "off"
+"clients" = "off"
+"decodeURI" = "readonly"
+"decodeURIComponent" = "readonly"
+"encodeURI" = "readonly"
+"encodeURIComponent" = "readonly"
+"escape" = "readonly"
+"eval" = "readonly"
+"exports" = "off"
+"fonts" = "off"
+"global" = "off"
+"globalThis" = "readonly"
+"importScripts" = "off"
+"isFinite" = "readonly"
+"isNaN" = "readonly"
+"location" = "writable"
+"module" = "off"
+"onabortpayment" = "off"
+"onactivate" = "off"
+"onbackgroundfetchabort" = "off"
+"onbackgroundfetchclick" = "off"
+"onbackgroundfetchfail" = "off"
+"onbackgroundfetchsuccess" = "off"
+"oncanmakepayment" = "off"
+"oncommand" = "off"
+"oncookiechange" = "off"
+"onfetch" = "off"
+"oninstall" = "off"
+"onnotificationclick" = "off"
+"onnotificationclose" = "off"
+"onpaymentrequest" = "off"
+"onperiodicsync" = "off"
+"onpush" = "off"
+"onpushsubscriptionchange" = "off"
+"onsync" = "off"
+"parseFloat" = "readonly"
+"parseInt" = "readonly"
+"process" = "off"
+"registration" = "off"
+"require" = "off"
+"serviceWorker" = "off"
+"setImmediate" = "off"
+"skipWaiting" = "off"
+"undefined" = "readonly"
+"unescape" = "readonly"
+"viewport" = "off"
+"when" = "off"
+
+# JS recommended, TypeScript recommended, React, Hooks and JSX accessibility.
+[lint.rules]
+"react/react-in-jsx-scope" = "off"
+"react/jsx-uses-react" = "off"
+"constructor-super" = "error"
+"for-direction" = "error"
+"getter-return" = ["error", { allowImplicit = false }]
+"no-async-promise-executor" = "error"
+"no-case-declarations" = "error"
+"no-class-assign" = "error"
+"no-compare-neg-zero" = "error"
+"no-cond-assign" = ["error", "except-parens"]
+"no-const-assign" = "error"
+"no-constant-binary-expression" = "error"
+"no-constant-condition" = ["error", { checkLoops = "allExceptWhileTrue" }]
+"no-control-regex" = "error"
+"no-debugger" = "error"
+"no-delete-var" = "error"
+"no-dupe-args" = "error"
+"no-dupe-class-members" = "error"
+"no-dupe-else-if" = "error"
+"no-dupe-keys" = "error"
+"no-duplicate-case" = "error"
+"no-empty" = ["error", { allowEmptyCatch = false }]
+"no-empty-character-class" = "error"
+"no-empty-pattern" = ["error", { allowObjectPatternsAsParameters = false }]
+"no-empty-static-block" = "error"
+"no-ex-assign" = "error"
+"no-extra-boolean-cast" = ["error", {}]
+"no-fallthrough" = ["error", { allowEmptyCase = false, reportUnusedFallthroughComment = false }]
+"no-func-assign" = "error"
+"no-global-assign" = ["error", { exceptions = [] }]
+"no-import-assign" = "error"
+"no-invalid-regexp" = ["error", {}]
+"no-irregular-whitespace" = [
+  "error",
+  { skipComments = false, skipJSXText = false, skipRegExps = false, skipStrings = true, skipTemplates = false },
+]
+"no-loss-of-precision" = "error"
+"no-misleading-character-class" = ["error", { allowEscape = false }]
+"no-new-native-nonconstructor" = "error"
+"no-nonoctal-decimal-escape" = "error"
+"no-obj-calls" = "error"
+"no-octal" = "error"
+"no-prototype-builtins" = "error"
+"no-redeclare" = ["error", { builtinGlobals = true }]
+"no-regex-spaces" = "error"
+"no-self-assign" = ["error", { props = true }]
+"no-setter-return" = "error"
+"no-shadow-restricted-names" = ["error", { reportGlobalThis = false }]
+"no-sparse-arrays" = "error"
+"no-this-before-super" = "error"
+"no-undef" = ["error", { typeof = false }]
+"no-unexpected-multiline" = "error"
+"no-unreachable" = "error"
+"no-unsafe-finally" = "error"
+"no-unsafe-negation" = ["error", { enforceForOrderingRelations = false }]
+"no-unsafe-optional-chaining" = ["error", { disallowArithmeticOperators = false }]
+"no-unused-labels" = "error"
+"no-unused-private-class-members" = "error"
+"no-useless-backreference" = "error"
+"no-useless-catch" = "error"
+"no-useless-escape" = ["error", { allowRegexCharacters = [] }]
+"no-with" = "error"
+"require-yield" = "error"
+"use-isnan" = ["error", { enforceForIndexOf = false, enforceForSwitchCase = true }]
+"valid-typeof" = ["error", { requireStringLiterals = false }]
+"typescript/ban-ts-comment" = "error"
+"typescript/no-array-constructor" = "error"
+"typescript/no-duplicate-enum-values" = "error"
+"typescript/no-empty-object-type" = "error"
+"typescript/no-explicit-any" = "error"
+"typescript/no-extra-non-null-assertion" = "error"
+"typescript/no-misused-new" = "error"
+"typescript/no-namespace" = "error"
+"typescript/no-non-null-asserted-optional-chain" = "error"
+"typescript/no-require-imports" = "error"
+"typescript/no-this-alias" = "error"
+"typescript/no-unnecessary-type-constraint" = "error"
+"typescript/no-unsafe-declaration-merging" = "error"
+"typescript/no-unsafe-function-type" = "error"
+"typescript/no-unused-expressions" = [
+  "error",
+  { allowShortCircuit = false, allowTaggedTemplates = false, allowTernary = false },
+]
+"typescript/no-unused-vars" = "error"
+"typescript/no-wrapper-object-types" = "error"
+"typescript/prefer-as-const" = "error"
+"typescript/prefer-namespace-keyword" = "error"
+"typescript/triple-slash-reference" = "error"
+"react/display-name" = "error"
+"react/jsx-key" = "error"
+"react/jsx-no-comment-textnodes" = "error"
+"react/jsx-no-duplicate-props" = "error"
+"react/jsx-no-target-blank" = "error"
+"react/jsx-no-undef" = "error"
+"react/jsx-uses-vars" = "error"
+"react/no-children-prop" = "error"
+"react/no-danger-with-children" = "error"
+"react/no-deprecated" = "error"
+"react/no-direct-mutation-state" = "error"
+"react/no-find-dom-node" = "error"
+"react/no-is-mounted" = "error"
+"react/no-render-return-value" = "error"
+"react/no-string-refs" = "error"
+"react/no-unescaped-entities" = "error"
+"react/no-unknown-property" = [
+  "error",
+  { ignore = ["args", "attach", "object", "rotation", "position", "scale", "intensity", "geometry", "material", "castShadow", "receiveShadow", "transparent", "opacity", "roughness", "metalness", "emissive", "envMapIntensity", "side", "wireframe", "flatShading", "color"], requireDataLowercase = false },
+]
+"react/prop-types" = "error"
+"react/require-render-return" = "error"
+"react/rules-of-hooks" = "error"
+"react/exhaustive-deps" = "warn"
+"jsx-a11y/alt-text" = "error"
+"jsx-a11y/anchor-has-content" = "error"
+"jsx-a11y/anchor-is-valid" = "error"
+"jsx-a11y/aria-activedescendant-has-tabindex" = "error"
+"jsx-a11y/aria-props" = "error"
+"jsx-a11y/aria-proptypes" = "error"
+"jsx-a11y/aria-role" = "error"
+"jsx-a11y/aria-unsupported-elements" = "error"
+"jsx-a11y/autocomplete-valid" = "error"
+"jsx-a11y/click-events-have-key-events" = "error"
+"jsx-a11y/heading-has-content" = "error"
+"jsx-a11y/html-has-lang" = "error"
+"jsx-a11y/iframe-has-title" = "error"
+"jsx-a11y/img-redundant-alt" = "error"
+"jsx-a11y/interactive-supports-focus" = [
+  "error",
+  { tabbable = ["button", "checkbox", "link", "searchbox", "spinbutton", "switch", "textbox"] },
+]
+"jsx-a11y/label-has-associated-control" = "error"
+"jsx-a11y/media-has-caption" = "error"
+"jsx-a11y/mouse-events-have-key-events" = "error"
+"jsx-a11y/no-access-key" = "error"
+"jsx-a11y/no-autofocus" = "error"
+"jsx-a11y/no-distracting-elements" = "error"
+"jsx-a11y/no-interactive-element-to-noninteractive-role" = [
+  "error",
+  { tr = ["none", "presentation"], canvas = ["img"] },
+]
+"jsx-a11y/no-noninteractive-element-interactions" = [
+  "error",
+  { handlers = ["onClick", "onError", "onLoad", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"], alert = ["onKeyUp", "onKeyDown", "onKeyPress"], body = ["onError", "onLoad"], dialog = ["onKeyUp", "onKeyDown", "onKeyPress"], iframe = ["onError", "onLoad"], img = ["onError", "onLoad"] },
+]
+"jsx-a11y/no-noninteractive-element-to-interactive-role" = [
+  "error",
+  { ul = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], ol = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], li = ["menuitem", "menuitemradio", "menuitemcheckbox", "option", "row", "tab", "treeitem"], table = ["grid"], td = ["gridcell"], fieldset = ["radiogroup", "presentation"] },
+]
+"jsx-a11y/no-noninteractive-tabindex" = [
+  "error",
+  { tags = [], roles = ["tabpanel"], allowExpressionValues = true },
+]
+"jsx-a11y/no-redundant-roles" = "error"
+"jsx-a11y/no-static-element-interactions" = [
+  "error",
+  { allowExpressionValues = true, handlers = [
+    "onClick",
+    "onMouseDown",
+    "onMouseUp",
+    "onKeyPress",
+    "onKeyDown",
+    "onKeyUp",
+  ] },
+]
+"jsx-a11y/role-has-required-aria-props" = "error"
+"jsx-a11y/role-supports-aria-props" = "error"
+"jsx-a11y/scope" = "error"
+"jsx-a11y/tabindex-no-positive" = "error"
+
+# Type-checked TS/TSX profile. The compiler handles JS-only checks disabled here.
+[[lint.overrides]]
+files = ["**/*.ts", "**/*.tsx"]
+[lint.overrides.rules]
+"no-var" = "error"
+"prefer-const" = ["error", { destructuring = "any", ignoreReadBeforeAssign = false }]
+"prefer-rest-params" = "error"
+"prefer-spread" = "error"
+"typescript/no-unused-vars" = [
+  "error",
+  { argsIgnorePattern = "^_", caughtErrorsIgnorePattern = "^_", caughtErrors = "all" },
+]
+"typescript/await-thenable" = "error"
+"typescript/no-array-delete" = "error"
+"typescript/no-base-to-string" = "error"
+"typescript/no-duplicate-type-constituents" = "error"
+"typescript/no-floating-promises" = "error"
+"typescript/no-for-in-array" = "error"
+"typescript/no-implied-eval" = "error"
+"typescript/no-misused-promises" = "error"
+"typescript/no-redundant-type-constituents" = "error"
+"typescript/no-unnecessary-type-assertion" = "error"
+"typescript/no-unsafe-argument" = "error"
+"typescript/no-unsafe-assignment" = "error"
+"typescript/no-unsafe-call" = "error"
+"typescript/no-unsafe-enum-comparison" = "error"
+"typescript/no-unsafe-member-access" = "error"
+"typescript/no-unsafe-return" = "error"
+"typescript/no-unsafe-unary-minus" = "error"
+"typescript/only-throw-error" = "error"
+"typescript/prefer-promise-reject-errors" = "error"
+"typescript/require-await" = "error"
+"typescript/restrict-plus-operands" = "error"
+"typescript/restrict-template-expressions" = "error"
+"typescript/unbound-method" = "error"
+"typescript/prefer-nullish-coalescing" = "error"
+"typescript/strict-boolean-expressions" = "error"
+"no-with" = "off"
+"no-import-assign" = "off"
+"no-obj-calls" = "off"
+"no-setter-return" = "off"
+"no-dupe-args" = "off"
+"no-class-assign" = "off"
+"no-unreachable" = "off"
+"no-const-assign" = "off"
+"no-new-native-nonconstructor" = "off"
+"getter-return" = "off"
+"no-func-assign" = "off"
+"no-this-before-super" = "off"
+"constructor-super" = "off"
+"no-dupe-keys" = "off"
+"no-dupe-class-members" = "off"
+"no-unsafe-negation" = "off"
+"no-redeclare" = "off"
+"no-undef" = "off"

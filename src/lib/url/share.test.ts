@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { AsteroidParams } from '../../types';
-import { degrees, kilogramsPerCubicMeter, latitude, longitude, meters, metersPerSecond } from '../../types';
+import {
+  degrees,
+  kilogramsPerCubicMeter,
+  latitude,
+  longitude,
+  meters,
+  metersPerSecond,
+} from '../../types';
 import { buildShareUrl, decodeShareUrl, encodeShareParams, encodeShareUrl } from './share';
 
 const tunguskaParams: AsteroidParams = {
@@ -30,7 +37,9 @@ describe('share URL state', () => {
 
   it('decodes a valid share URL back into branded asteroid params', () => {
     // given
-    const searchParams = new URLSearchParams('d=20&rho=3300&v=19000&angle=18&lat=54.825&lng=61.116&td=3000');
+    const searchParams = new URLSearchParams(
+      'd=20&rho=3300&v=19000&angle=18&lat=54.825&lng=61.116&td=3000',
+    );
 
     // when
     const decodedParams = decodeShareUrl(searchParams, tunguskaParams);
@@ -47,7 +56,9 @@ describe('share URL state', () => {
 
   it('returns null when any supplied share param fails Zod validation', () => {
     // given
-    const searchParams = new URLSearchParams('d=-9999&rho=3300&v=999999&angle=18&lat=54.825&lng=61.116');
+    const searchParams = new URLSearchParams(
+      'd=-9999&rho=3300&v=999999&angle=18&lat=54.825&lng=61.116',
+    );
 
     // when
     const decodedParams = decodeShareUrl(searchParams, tunguskaParams);
@@ -77,7 +88,9 @@ describe('share URL state', () => {
     const shareUrl = buildShareUrl(tunguskaParams, location);
 
     // then
-    expect(shareUrl).toBe('https://example.test/en/simulator?d=60&rho=2200&v=27000&angle=30&lat=60.886&lng=101.894&td=3000');
+    expect(shareUrl).toBe(
+      'https://example.test/en/simulator?d=60&rho=2200&v=27000&angle=30&lat=60.886&lng=101.894&td=3000',
+    );
   });
 
   it('returns stable params object order for generated query strings', () => {

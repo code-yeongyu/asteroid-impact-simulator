@@ -20,7 +20,12 @@ export function ShareButton(): JSX.Element {
 
   return (
     <div className="flex flex-col gap-2">
-      <Button type="button" variant="ghost" data-testid="share-button" onClick={() => void handleShare()}>
+      <Button
+        type="button"
+        variant="ghost"
+        data-testid="share-button"
+        onClick={() => void handleShare()}
+      >
         Share link
       </Button>
       <span aria-live="polite" className="text-[var(--fs-xs)] text-[var(--accent-cyan)]">

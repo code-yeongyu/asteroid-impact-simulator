@@ -20,9 +20,8 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
 
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": [
@@ -35,7 +34,6 @@
     "vitest.config.ts",
     "playwright.config.ts",
     "tailwind.config.ts",
-    "eslint.config.js",
     "react-router.config.ts"
   ],
   "exclude": ["node_modules", "dist"]
